@@ -633,7 +633,7 @@ This project is licensed under the MIT License - see [LICENSE](./LICENSE) file f
 
 ---
 
-**Last Updated**: January 2024
+**Last Updated**: January 2026
 **Version**: 1.0.0
 **Status**: Production Ready ✅
 
@@ -651,3 +651,18 @@ This project is licensed under the MIT License - see [LICENSE](./LICENSE) file f
 ---
 
 **Make our cities safer with better crime management! 🚔🛡️**
+
+---
+
+## 👨‍💻 Developer
+
+**Harshit Kumar Baranwal**
+MCA Student | Full Stack Developer | Graphic Designer
+
+* GitHub: https://github.com/harshitbaranwal123
+* Email: [harshitbaranwal116@gmail.com](mailto:harshitbaranwal116@gmail.com)
+
+## 📬 Feedback
+
+If you have any feedback, suggestions, or collaboration ideas, feel free to connect with me through GitHub or email.
+
