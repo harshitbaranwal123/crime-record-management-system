@@ -1,0 +1,223 @@
+CRIME RECORD MANAGEMENT SYSTEM - PROJECT STRUCTURE
+===================================================
+
+crms-project/
+│
+├── backend/
+│   ├── config/
+│   │   ├── database.js           # MongoDB connection
+│   │   ├── jwt.js                # JWT configuration
+│   │   └── s3.js                 # File upload config
+│   │
+│   ├── models/
+│   │   ├── User.js               # User schema (Admin, Officer, Public)
+│   │   ├── FIR.js                # First Information Report
+│   │   ├── Criminal.js           # Criminal profile
+│   │   ├── Complaint.js          # Public complaints
+│   │   ├── Investigation.js      # Investigation tracking
+│   │   ├── Evidence.js           # Evidence tracking
+│   │   └── Notification.js       # Notification logs
+│   │
+│   ├── controllers/
+│   │   ├── authController.js     # Login, signup, JWT
+│   │   ├── firController.js      # FIR CRUD operations
+│   │   ├── criminalController.js # Criminal records
+│   │   ├── complaintController.js # Public complaints
+│   │   ├── investigationController.js # Investigation tracking
+│   │   ├── analyticsController.js # Crime statistics
+│   │   ├── reportController.js   # PDF report generation
+│   │   └── fileController.js     # File upload/download
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js         # /api/auth/*
+│   │   ├── firRoutes.js          # /api/firs/*
+│   │   ├── criminalRoutes.js     # /api/criminals/*
+│   │   ├── complaintRoutes.js    # /api/complaints/*
+│   │   ├── investigationRoutes.js # /api/investigations/*
+│   │   ├── analyticsRoutes.js    # /api/analytics/*
+│   │   ├── reportRoutes.js       # /api/reports/*
+│   │   └── fileRoutes.js         # /api/files/*
+│   │
+│   ├── middleware/
+│   │   ├── authMiddleware.js     # JWT verification
+│   │   ├── rbacMiddleware.js     # Role-based access control
+│   │   ├── validationMiddleware.js # Input validation
+│   │   ├── errorHandler.js       # Global error handler
+│   │   └── logger.js             # Request logging
+│   │
+│   ├── services/
+│   │   ├── emailService.js       # Email notifications
+│   │   ├── notificationService.js # Firebase notifications
+│   │   ├── mapService.js         # Maps API integration
+│   │   ├── reportService.js      # PDF generation
+│   │   └── searchService.js      # Advanced search
+│   │
+│   ├── utils/
+│   │   ├── validators.js         # Custom validators
+│   │   ├── constants.js          # App constants
+│   │   ├── helpers.js            # Utility functions
+│   │   └── errorCodes.js         # Error definitions
+│   │
+│   ├── websockets/
+│   │   ├── socketHandler.js      # Socket.io setup
+│   │   ├── events.js             # Real-time events
+│   │   └── namespaces.js         # Socket namespaces
+│   │
+│   ├── .env                      # Environment variables
+│   ├── .env.example              # Example env file
+│   ├── server.js                 # Express server entry
+│   ├── package.json              # Dependencies
+│   └── README.md                 # Backend documentation
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── auth/
+│   │   │   │   ├── LoginForm.jsx
+│   │   │   │   ├── SignupForm.jsx
+│   │   │   │   └── ForgotPassword.jsx
+│   │   │   │
+│   │   │   ├── dashboard/
+│   │   │   │   ├── Dashboard.jsx
+│   │   │   │   ├── StatisticsCard.jsx
+│   │   │   │   ├── CrimeChart.jsx
+│   │   │   │   ├── RecentFIRs.jsx
+│   │   │   │   └── Alerts.jsx
+│   │   │   │
+│   │   │   ├── fir/
+│   │   │   │   ├── FIRList.jsx
+│   │   │   │   ├── FIRForm.jsx
+│   │   │   │   ├── FIRDetail.jsx
+│   │   │   │   ├── FIRSearch.jsx
+│   │   │   │   └── EvidenceUpload.jsx
+│   │   │   │
+│   │   │   ├── criminal/
+│   │   │   │   ├── CriminalList.jsx
+│   │   │   │   ├── CriminalForm.jsx
+│   │   │   │   ├── CriminalProfile.jsx
+│   │   │   │   └── CriminalSearch.jsx
+│   │   │   │
+│   │   │   ├── complaint/
+│   │   │   │   ├── ComplaintForm.jsx
+│   │   │   │   ├── ComplaintStatus.jsx
+│   │   │   │   ├── AnonymousReporting.jsx
+│   │   │   │   └── PublicComplaints.jsx
+│   │   │   │
+│   │   │   ├── investigation/
+│   │   │   │   ├── InvestigationList.jsx
+│   │   │   │   ├── InvestigationForm.jsx
+│   │   │   │   ├── InvestigationDetail.jsx
+│   │   │   │   ├── OfficerAssignment.jsx
+│   │   │   │   └── StatusUpdate.jsx
+│   │   │   │
+│   │   │   ├── analytics/
+│   │   │   │   ├── Analytics.jsx
+│   │   │   │   ├── CrimeStatistics.jsx
+│   │   │   │   ├── LocationHeatmap.jsx
+│   │   │   │   ├── TrendAnalysis.jsx
+│   │   │   │   └── ReportGenerator.jsx
+│   │   │   │
+│   │   │   ├── map/
+│   │   │   │   ├── CrimeMap.jsx
+│   │   │   │   └── MapFilters.jsx
+│   │   │   │
+│   │   │   ├── common/
+│   │   │   │   ├── Header.jsx
+│   │   │   │   ├── Sidebar.jsx
+│   │   │   │   ├── Modal.jsx
+│   │   │   │   ├── LoadingSpinner.jsx
+│   │   │   │   ├── NotificationBell.jsx
+│   │   │   │   ├── Pagination.jsx
+│   │   │   │   └── ConfirmDialog.jsx
+│   │   │   │
+│   │   │   └── settings/
+│   │   │       ├── SettingsDashboard.jsx
+│   │   │       ├── UserManagement.jsx
+│   │   │       ├── Preferences.jsx
+│   │   │       └── AuditLogs.jsx
+│   │   │
+│   │   ├── pages/
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── DashboardPage.jsx
+│   │   │   ├── FIRPage.jsx
+│   │   │   ├── CriminalPage.jsx
+│   │   │   ├── ComplaintPage.jsx
+│   │   │   ├── InvestigationPage.jsx
+│   │   │   ├── AnalyticsPage.jsx
+│   │   │   ├── SettingsPage.jsx
+│   │   │   └── NotFoundPage.jsx
+│   │   │
+│   │   ├── hooks/
+│   │   │   ├── useAuth.js        # Auth state & functions
+│   │   │   ├── useAPI.js         # API calls
+│   │   │   ├── useWebSocket.js   # WebSocket connection
+│   │   │   └── useNotification.js # Notification handling
+│   │   │
+│   │   ├── context/
+│   │   │   ├── AuthContext.js    # Authentication context
+│   │   │   ├── NotificationContext.js # Notifications
+│   │   │   └── ThemeContext.js   # Dark/Light mode
+│   │   │
+│   │   ├── services/
+│   │   │   ├── apiService.js     # API client
+│   │   │   ├── authService.js    # Auth operations
+│   │   │   ├── storageService.js # Local storage
+│   │   │   └── wsService.js      # WebSocket client
+│   │   │
+│   │   ├── styles/
+│   │   │   ├── index.css         # Global styles
+│   │   │   ├── tailwind.config.js # Tailwind config
+│   │   │   ├── variables.css     # CSS variables
+│   │   │   └── animations.css    # Custom animations
+│   │   │
+│   │   ├── utils/
+│   │   │   ├── constants.js      # Frontend constants
+│   │   │   ├── validators.js     # Form validators
+│   │   │   ├── formatters.js     # Data formatters
+│   │   │   └── helpers.js        # Utility functions
+│   │   │
+│   │   ├── App.jsx               # Root component
+│   │   ├── index.jsx             # React entry point
+│   │   └── routes.jsx            # Route definitions
+│   │
+│   ├── public/
+│   │   ├── index.html            # HTML entry
+│   │   ├── favicon.ico
+│   │   └── manifest.json
+│   │
+│   ├── .env.example              # Example env file
+│   ├── package.json              # Dependencies
+│   ├── vite.config.js            # Vite configuration
+│   └── README.md                 # Frontend documentation
+│
+├── docs/
+│   ├── API_DOCUMENTATION.md      # Complete API reference
+│   ├── DATABASE_SCHEMA.md        # MongoDB schema
+│   ├── DEPLOYMENT.md             # Deployment guide
+│   ├── SECURITY.md               # Security guidelines
+│   └── TROUBLESHOOTING.md        # Common issues
+│
+├── docker/
+│   ├── Dockerfile.backend        # Backend Docker image
+│   ├── Dockerfile.frontend       # Frontend Docker image
+│   └── docker-compose.yml        # Docker Compose setup
+│
+├── tests/
+│   ├── backend/
+│   │   ├── auth.test.js
+│   │   ├── fir.test.js
+│   │   └── criminal.test.js
+│   │
+│   └── frontend/
+│       ├── components/
+│       └── integration/
+│
+├── scripts/
+│   ├── seed-db.js                # Seed database with sample data
+│   ├── backup-db.js              # Database backup script
+│   └── migrate-db.js             # Database migrations
+│
+├── .gitignore
+├── .env.example
+├── README.md                     # Project overview
+└── INSTALL.md                    # Installation guide
